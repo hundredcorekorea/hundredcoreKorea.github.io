@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Glaze – 상황 인식 카메라</title>
-<meta name="description" content="찍는 순간 장면을 알아보고 노출을 맞춰 주는 카메라. 가입 없이, 사진은 폰 안에서만." />
-<meta property="og:title" content="Glaze – 상황 인식 카메라" />
-<meta property="og:description" content="찍는 순간 장면을 알아보고 노출을 맞춰 줘요. 가입 없이 바로." />
+<title>Glaze – 감성 필터 &amp; 구도 카메라</title>
+<meta name="description" content="찍는 순간 장면을 알아보고 구도와 필터를 맞춰 주는 카메라. iPhone·Android 모두 가입 없이, 사진은 폰 안에서만." />
+<meta property="og:title" content="Glaze – 감성 필터 &amp; 구도 카메라" />
+<meta property="og:description" content="구도 가이드, 필터 15종, 베스트 컷 추천까지. iPhone·Android 가입 없이 바로." />
 <meta property="og:image" content="https://hundredcorekorea.github.io/glaze/shot1.jpg" />
 <meta name="theme-color" content="#FF9A7E" />
 <link rel="icon" href="icon.png" />
@@ -41,7 +41,9 @@ a{color:inherit}
 @keyframes blink{50%{transform:scale(1.7)}}
 h1{font-size:clamp(30px,8vw,44px);line-height:1.25;font-weight:800;margin:26px 0 14px;letter-spacing:-.03em}
 .lead{text-wrap:balance;font-size:17px;margin:0 auto 28px;max-width:30em;color:#4a342d}
-.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px 26px;border-radius:999px}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 22px;border-radius:999px}
+.cta.alt{background:#fff;color:var(--ink)}
 .cta:focus-visible,.bar a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ios{display:block;margin-top:14px;font-size:14px;color:#4a342d}
 
@@ -71,17 +73,22 @@ h2{font-size:22px;font-weight:800;margin:0 0 20px;letter-spacing:-.025em}
 .note{font-size:13px;color:var(--dim);margin:44px 0 0}
 
 /* sticky bar */
-.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid #f0dfd6}
-.bar a{display:block;max-width:632px;margin:0 auto;text-align:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:999px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid #f0dfd6}
+.bar-inner{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:632px;margin:0 auto}
+.bar a{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 10px;border-radius:999px}
+.bar a.alt{background:var(--peach);color:var(--ink)}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <div class="mark" role="img" aria-label="Glaze"><span aria-hidden="true">glaze</span><i></i><i></i><i></i><i></i><span class="dot"></span></div>
   <h1>찍는 순간,<br>장면을 알아봐요</h1>
-  <p class="lead">음식, 야경, 풍경을 알아보고 밝기를 맞춰 줘요. 구도도 잡아 주고, 잘 나온 사진은 골라서 인스타에 바로 올려요.</p>
-  <a id="play" class="cta" href="https://play.google.com/store/apps/details?id=com.hundredcore.glaze">Google Play에서 받기</a>
-  <span class="ios">아이폰 버전은 테스트 준비 중이에요.</span>
+  <p class="lead">음식, 야경, 풍경, 소품까지 구도 가이드와 필터 15종을 맞춰 줘요. 잘 나온 컷을 골라 다듬고 SNS에 바로 올려요.</p>
+  <div class="ctas">
+    <a id="appstore" class="cta" href="https://apps.apple.com/kr/app/id6834353532">App Store에서 받기</a>
+    <a id="play" class="cta alt" href="https://play.google.com/store/apps/details?id=com.hundredcore.glaze">Google Play에서 받기</a>
+  </div>
+  <span class="ios">iPhone · Android 모두 가입 없이 무료로 바로 쓸 수 있어요.</span>
 </div></header>
 
 <div class="shots" aria-label="앱 화면">
@@ -121,15 +128,15 @@ h2{font-size:22px;font-weight:800;margin:0 0 20px;letter-spacing:-.025em}
 
 <section class="share">
   <h2>같이 찍는 친구가 있다면</h2>
-  <p>링크 하나면 돼요. 안드로이드에서 열면 바로 받을 수 있어요.</p>
+  <p>링크 하나면 돼요. 아이폰·안드로이드 어디서 열든 바로 받을 수 있어요.</p>
   <button id="share" type="button">링크 보내기</button>
   <p id="shareMsg" class="msg" role="status"></p>
 </section>
 
-<p class="note">앱 안의 예시 사진은 설명용으로 AI가 생성한 이미지이고 앱에 "AI"로 표시돼 있어요. 일부 폰은 수동 노출을 지원하지 않아 일부 장면 설정이 제한될 수 있어요. 사용 통계는 동의한 경우에만 익명으로 수집해요. <a href="../privacy/glaze/">개인정보처리방침</a></p>
+<p class="note">앱 안의 예시 사진은 설명용으로 AI가 생성한 이미지이고 앱에 "AI"로 표시돼 있어요. 젤리컷(4컷·8컷 스티커)과 일부 최신 기능은 안드로이드에 먼저 적용되며 아이폰에도 순차 반영돼요. 일부 폰은 수동 노출을 지원하지 않아 일부 장면 설정이 제한될 수 있어요. 사용 통계는 동의한 경우에만 익명으로 수집해요. <a href="../privacy/glaze/">개인정보처리방침</a></p>
 </main>
 
-<div class="bar"><a id="play2" href="https://play.google.com/store/apps/details?id=com.hundredcore.glaze">Google Play에서 받기</a></div>
+<div class="bar"><div class="bar-inner"><a id="appstore2" href="https://apps.apple.com/kr/app/id6834353532">App Store</a><a id="play2" class="alt" href="https://play.google.com/store/apps/details?id=com.hundredcore.glaze">Google Play</a></div></div>
 <script>
 // Forward ?ref= to the Play Install Referrer so shares can be counted without any tracker on this page.
 (function(){try{
